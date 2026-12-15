@@ -46,16 +46,26 @@ export class HomeComponent {
   });
 
 
+  /** wa.me link to the business number, prefilled with every field of the quote form. */
   get whatsappLink(): string {
     const v = this.form.getRawValue();
-    const text = `Hi ${SITE.name}, I'm ${v.name} (${v.type}). I need a 3D view for a ${v.floors} plan. ${v.message}`.trim();
-    return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+    const lines = [
+      `Hi ${SITE.name}, I'd like a quote for a 3D model.`,
+      '',
+      `Name: ${v.name.trim()}`,
+      `Phone: ${v.phone.trim()}`,
+      `I am a: ${v.type}`,
+      `Building size: ${v.floors}`,
+    ];
+    if (v.message.trim()) lines.push(`Details: ${v.message.trim()}`);
+    return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
+  // Opens WhatsApp with the quote details addressed to SITE.whatsapp; the customer taps Send.
+  // Sending without the customer's tap needs the WhatsApp Business Cloud API and a backend to hold the token.
   submit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
-    // TODO: send this to your email service or backend (e.g. Formspree, EmailJS or your own API).
-    console.log('Quote request', this.form.getRawValue());
+    window.open(this.whatsappLink, '_blank', 'noopener');
     this.sent.set(true);
   }
 }

@@ -223,14 +223,14 @@
         <label for="message">Anything else? (optional)</label>
         <textarea id="message" formControlName="message" rows="3" placeholder="Plot size, location, when you need it"></textarea>
 
-        <button class="btn" type="submit">Request a quote</button>
-        <a class="wa" [href]="whatsappLink" target="_blank" rel="noopener">Or send the details on WhatsApp</a>
+        <button class="btn" type="submit">Request a quote on WhatsApp</button>
+        <small class="wa">WhatsApp opens with your details filled in. Tap Send to reach us.</small>
       </form>
     } @else {
       <div class="thanks">
         <h3>Thanks, {{ form.controls.name.value }}.</h3>
-        <p>We'll call you on {{ form.controls.phone.value }} within one working day. To speed things up, send your floor plan on WhatsApp.</p>
-        <a class="btn" [href]="whatsappLink" target="_blank" rel="noopener">Send plan on WhatsApp</a>
+        <p>Tap <b>Send</b> in WhatsApp so your request reaches us. We'll call you on {{ form.controls.phone.value }} within one working day. You can attach your floor plan in the same chat.</p>
+        <a class="btn" [href]="whatsappLink" target="_blank" rel="noopener">WhatsApp didn't open? Send it here</a>
       </div>
     }
   </div>
