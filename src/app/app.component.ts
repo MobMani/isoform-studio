@@ -3,10 +3,9 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { SITE } from './shared/site';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, RouterLink],
-  template: `
+    selector: 'app-root',
+    imports: [RouterOutlet, RouterLink],
+    template: `
     <header class="nav">
       <div class="wrap nav-inner">
         <a routerLink="/" class="brand" (click)="open.set(false)">
@@ -49,7 +48,7 @@ import { SITE } from './shared/site';
       </div>
     </footer>
   `,
-  styles: [`
+    styles: [`
     .nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:rgba(9,22,18,.82);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--night-line)}
     .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%}
     .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:-.01em}
@@ -75,7 +74,7 @@ import { SITE } from './shared/site';
       nav a.btn{margin-top:14px;border:0}
       .foot{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}
     }
-  `],
+  `]
 })
 export class AppComponent {
   site = SITE;

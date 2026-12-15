@@ -5,11 +5,10 @@ import { AUDIENCES, FAQ, PLANS, SITE, STEPS } from '../../shared/site';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, RevealDirective],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css',
+    selector: 'app-home',
+    imports: [RouterLink, ReactiveFormsModule, RevealDirective],
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.css'
 })
 export class HomeComponent {
   site = SITE;

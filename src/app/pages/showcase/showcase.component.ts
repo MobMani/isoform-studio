@@ -2,10 +2,9 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-showcase',
-  standalone: true,
-  imports: [RouterLink],
-  template: `
+    selector: 'app-showcase',
+    imports: [RouterLink],
+    template: `
     <div class="bar">
       <div class="wrap bar-inner">
         <div class="title">
@@ -22,7 +21,7 @@ import { RouterLink } from '@angular/router';
       <iframe src="models/pradeep-residence.html" title="Pradeep Residence interactive 3D model"></iframe>
     </div>
   `,
-  styles: [`
+    styles: [`
     :host{display:flex;flex-direction:column;height:calc(100svh - var(--nav-h));min-height:560px;background:var(--night)}
     .bar{background:var(--night-2);border-bottom:1px solid var(--night-line);color:var(--on-night)}
     .bar-inner{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:14px}
@@ -33,6 +32,6 @@ import { RouterLink } from '@angular/router';
     p{font-size:.86rem;color:var(--on-night-muted);margin-top:2px}
     .viewer{flex:1;min-height:0}
     iframe{display:block;width:100%;height:100%;border:0}
-  `],
+  `]
 })
 export class ShowcaseComponent {}
